@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+     <link rel="shortcut icon" href="c:\Users\AFRIKE PROJECT\Downloads\Screenshot_16-9-2025_22748_.jpeg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">Success Website</div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#">ABOUT</a>
+        <a href="#">SERVICES</a>
+        <a href="#">CONTACTS</a>
+        <a href="#">RATE US</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    </nav>
+    <script>
+const hamburger=document.getElementById("hamburger")
+const navLinks=document.getElementById("navLinks")
+
+hamburger.addEventListener("click", ()=>{
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("show");
+});
+    </script>
+    <div class="dae">
+     <div class="clock" id="clock">00:00:00 Am</div>
+    <div class="date" id="date">Friday, Sep 6, 2025</div>
+    </div>
+
+    <script>
+        const updateClock = () => {
+            const now = new Date();
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            let amPm = h >= 12 ? "Pm" : "Am";
+
+            //add leading zeros
+
+            h = h < 10 ? "0" + h : h;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            document.getElementById("clock").textContent = `${h}:${m}:${s} ${amPm}`;
+
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",]
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+            let dayName = days[now.getDay()];
+            let monthName = months[now.getMonth()];
+            let date = now.getDate();
+            let year = now.getFullYear();
+
+            document.getElementById("date").textContent = `${dayName} ${monthName} ${date} ${year}`
+        }
+
+        // update every seconds
+        setInterval(updateClock, 1000)
+
+        //call immediately so it doesn't wait 1sec
+
+        updateClock();
+    </script>
+    <div class="task">
+     <h2>My To-Do List</h2>
+    <!-- INPUT BOX + BUTTON -->
+    <div class="input-container">
+        <input type="text" id="taskInput" placeholder="Enter a New text">
+        <button id="addBtn">Add</button>
+    </div>
+    <!-- list where task will show  -->
+    <ul id="taskList"></ul>
+    </div>
+    <script>
+        const addInput = document.getElementById("taskInput")
+        const addButton = document.getElementById("addBtn")
+        const taskList = document.getElementById("taskList")
+
+        const addTask = () => {
+            const taskText = addInput.value;
+            if (taskText === ""){
+                alert("Please enter a task");
+                return;
+            }
+            const li = document.createElement("li")
+            li.textContent = taskText;
+
+            li.addEventListener("click", () => {
+                li.classList.toggle("done");
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "X";
+
+            //style.delBtn
+            delBtn.style.backgroundColor = "red";
+            delBtn.color = "black";
+            delBtn.border = "none";
+            delBtn.style.cursor = "pointer";
+
+            delBtn.addEventListener("click", () => {
+                taskList.removeChild(li);
+            });
+
+            li.appendChild(delBtn);
+
+            taskList.appendChild(li);
+
+            addInput.value = " ";
+        };
+
+        addBtn.addEventListener("click", addTask);
+                addInput.addEventListener("keydown",(e)=>{
+            if(e.key==="Enter"){
+                addTask()
+            }
+        })
+    </script>
+</body>
+</html>
